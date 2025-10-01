@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>نموذج بيانات عميل — ملبسي</title>
+  <style>
+    :root{--accent:#e76f51;--muted:#666}
+    body{font-family: "Segoe UI", Tahoma, Arial; background:#f7f7f8; padding:20px; color:#222}
+    .container{max-width:1100px;margin:0 auto;background:#fff;border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,.06);overflow:hidden}
+    header{display:flex;align-items:center;gap:16px;padding:18px 24px;border-bottom:1px solid #eee}
+    .logo{width:68px;height:68px;background:linear-gradient(135deg,var(--accent),#ffb4a2);border-radius:14px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:20px}
+    header h1{margin:0;font-size:20px}
+    main{display:grid;grid-template-columns:1fr 420px;gap:18px;padding:18px}
+    form{padding:8px}
+    label{display:block;font-size:13px;margin:10px 0 6px}
+    input[type=text], input[type=number], input[type=date], select, textarea{width:100%;padding:8px;border:1px solid #ddd;border-radius:8px;font-size:14px}
+    .row{display:flex;gap:10px}
+    .card{background:#fafafa;padding:12px;border-radius:10px;border:1px solid #f0f0f0}
+    .section{margin-bottom:12px}
+    .sizes input{margin-left:6px}
+    .colors{display:flex;gap:8px}
+    .color-box{display:flex;flex-direction:column;align-items:center}
+    .color-box input[type=color]{width:64px;height:40px;border-radius:6px;border:none}
+    .images{display:flex;gap:8px}
+    .images .preview{width:170px;height:170px;border:1px dashed #ddd;border-radius:8px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#fff}
+    .images img{width:100%;height:100%;object-fit:cover}
+    .btn{display:inline-block;padding:8px 12px;border-radius:8px;border:none;background:var(--accent);color:#fff;cursor:pointer}
+    .muted{color:var(--muted);font-size:13px}
+    .print-area{padding:12px}
+
+    /* print styles */
+    @media print{
+      body{background:#fff}
+      .container{box-shadow:none;border:none}
+      header, .no-print{display:none}
+      main{grid-template-columns:1fr}
+      .printable{display:block}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">ملبسي</div>
+      <div>
+        <h1>نموذج بيانات عميل — ملبسي</h1>
+        <div class="muted">نموذج لإدخال مواصفات المنتج، الطباعة وحفظ المسودة محليًا</div>
+      </div>
+      <div style="margin-inline-start:auto;" class="no-print">
+        <button id="saveBtn" class="btn">حفظ مؤقت</button>
+        <button id="clearBtn" class="btn" style="background:#999;margin-right:8px">مسح</button>
+        <button id="printBtn" class="btn" style="margin-right:8px">طباعة</button>
+      </div>
+    </header>
+
+    <main>
+      <form id="orderForm" class="card" onsubmit="return false;">
+        <div class="section">
+          <label>1 — اسم العميل</label>
+          <input id="clientName" type="text" placeholder="اسم العميل" required />
+        </div>
+
+        <div class="row section">
+          <div style="flex:1">
+            <label>2 — تاريخ التعاقد</label>
+            <input id="contractDate" type="date" />
+          </div>
+          <div style="width:180px">
+            <label>9 — العدد المطلوب</label>
+            <input id="quantity" type="number" min="1" value="1" />
+          </div>
+        </div>
+
+        <div class="section">
+          <label>3 — اسم المنتج</label>
+          <input id="productName" type="text" placeholder="مثال: قميص قطن" />
+        </div>
+
+        <div class="section">
+          <label>4 — الصنف / الجنس</label>
+          <div class="row" style="align-items:center">
+            <label><input name="gender" type="radio" value="رجالي" checked/> رجالي</label>
+            <label><input name="gender" type="radio" value="حريمي" /> حريمي</label>
+            <label><input name="gender" type="radio" value="اطفال" /> اطفال</label>
+          </div>
+        </div>
+
+        <div class="section sizes">
+          <label>5 — القياسات المطلوبة (اختار واحد أو أكثر)</label>
+          <label><input type="checkbox" name="size" value="S" /> S</label>
+          <label><input type="checkbox" name="size" value="M" /> M</label>
+          <label><input type="checkbox" name="size" value="L" /> L</label>
+          <label><input type="checkbox" name="size" value="XL" /> XL</label>
+        </div>
+
+        <div class="section">
+          <label>6 — الخامات المطلوبة</label>
+          <input id="material" type="text" placeholder="مثال: قطن 100%" />
+        </div>
+
+        <div class="section">
+          <label>7 — الألوان المطلوبة (3 خانات)</label>
+          <div class="colors">
+            <div class="color-box"><input id="color1" type="color" value="#ff0000"><div id="hex1" class="muted">#ff0000</div></div>
+            <div class="color-box"><input id="color2" type="color" value="#00ff00"><div id="hex2" class="muted">#00ff00</div></div>
+            <div class="color-box"><input id="color3" type="color" value="#0000ff"><div id="hex3" class="muted">#0000ff</div></div>
+          </div>
+        </div>
+
+        <div class="section">
+          <label>8 — المكملات</label>
+          <label><input type="checkbox" name="accessory" value="ازرار" /> ازرار</label>
+          <label><input type="checkbox" name="accessory" value="تيكن" /> تيكن</label>
+        </div>
+
+        <div class="row section">
+          <div style="flex:1">
+            <label>10 — معاد تسليم العينة</label>
+            <input id="sampleDate" type="date" />
+          </div>
+          <div style="flex:1">
+            <label>10 — معاد استلام المنتج</label>
+            <input id="receiveDate" type="date" />
+          </div>
+        </div>
+
+        <div class="section">
+          <label>11 — صور المنتج (أمام / خلف)</label>
+          <div class="images">
+            <div>
+              <div class="preview" id="frontPreview">أضف صورة أمامية
+                <input id="frontImg" accept="image/*" type="file" style="display:none" />
+              </div>
+              <div style="text-align:center;margin-top:6px"><button class="btn" type="button" onclick="document.getElementById('frontImg').click()">رفع صورة أمام</button></div>
+            </div>
+            <div>
+              <div class="preview" id="backPreview">أضف صورة خلفية
+                <input id="backImg" accept="image/*" type="file" style="display:none" />
+              </div>
+              <div style="text-align:center;margin-top:6px"><button class="btn" type="button" onclick="document.getElementById('backImg').click()">رفع صورة خلف</button></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <label>12 — شكل الكي والتعبئة</label>
+          <select id="packing">
+            <option value="تطبيق">تطبيق</option>
+            <option value="شماعة">شماعة</option>
+          </select>
+        </div>
+
+        <div class="section">
+          <label>13 — مكان التسليم</label>
+          <input id="deliveryPlace" type="text" placeholder="مثال: مصر - القاهرة - المعادي" />
+        </div>
+
+      </form>
+
+      <aside class="card">
+        <div class="section">
+          <h3>معاينة الطباعة</h3>
+          <div id="printPreview" class="print-area" style="border:1px solid #eee;border-radius:8px;padding:12px;background:#fff">
+            <strong id="pClient">اسم العميل:</strong>
+            <div id="pInfo" class="muted">تفاصيل سريعة ستظهر هنا</div>
+            <div style="margin-top:8px" id="pImages"></div>
+          </div>
+        </div>
+
+        <div class="section no-print">
+          <button id="fillBtn" class="btn">تحديث المعاينة</button>
+          <button id="exportBtn" class="btn" style="background:#2a9d8f;margin-top:8px">تصدير JSON</button>
+        </div>
+
+        <div class="section muted">
+          افتكر: اضغط حفظ مؤقت لحفظ المسودة محليًا في متصفحك. عند الطباعة ستختفي عناصر الواجهة.
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script>
+    // عناصر
+    const color1 = document.getElementById('color1');
+    const color2 = document.getElementById('color2');
+    const color3 = document.getElementById('color3');
+    const hex1 = document.getElementById('hex1');
+    const hex2 = document.getElementById('hex2');
+    const hex3 = document.getElementById('hex3');
+    const frontImg = document.getElementById('frontImg');
+    const backImg = document.getElementById('backImg');
+    const frontPreview = document.getElementById('frontPreview');
+    const backPreview = document.getElementById('backPreview');
+
+    function updateHex(el, target){ target.textContent = el.value; }
+    color1.addEventListener('input', ()=>updateHex(color1,hex1));
+    color2.addEventListener('input', ()=>updateHex(color2,hex2));
+    color3.addEventListener('input', ()=>updateHex(color3,hex3));
+
+    function readImage(fileInput, container){
+      const f = fileInput.files && fileInput.files[0];
+      if(!f) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        container.innerHTML = '';
+        const img = document.createElement('img'); img.src = e.target.result;
+        container.appendChild(img);
+      }
+      reader.readAsDataURL(f);
+    }
+    frontImg.addEventListener('change', ()=>readImage(frontImg, frontPreview));
+    backImg.addEventListener('change', ()=>readImage(backImg, backPreview));
+
+    // حفظ واسترجاع محلي
+    const saveBtn = document.getElementById('saveBtn');
+    const clearBtn = document.getElementById('clearBtn');
+    const printBtn = document.getElementById('printBtn');
+    const fillBtn = document.getElementById('fillBtn');
+    const exportBtn = document.getElementById('exportBtn');
+
+    function collectData(){
+      const sizes = Array.from(document.querySelectorAll('input[name=size]:checked')).map(i=>i.value);
+      const accessories = Array.from(document.querySelectorAll('input[name=accessory]:checked')).map(i=>i.value);
+      const gender = document.querySelector('input[name=gender]:checked').value;
+      return {
+        clientName: document.getElementById('clientName').value,
+        contractDate: document.getElementById('contractDate').value,
+        productName: document.getElementById('productName').value,
+        gender, sizes, material: document.getElementById('material').value,
+        colors: [color1.value,color2.value,color3.value], accessories,
+        quantity: document.getElementById('quantity').value,
+        sampleDate: document.getElementById('sampleDate').value,
+        receiveDate: document.getElementById('receiveDate').value,
+        packing: document.getElementById('packing').value,
+        deliveryPlace: document.getElementById('deliveryPlace').value
+      }
+    }
+
+    function updatePreview(){
+      const d = collectData();
+      document.getElementById('pClient').textContent = 'اسم العميل: ' + (d.clientName || '—');
+      const info = [];
+      if(d.productName) info.push('المنتج: '+d.productName);
+      if(d.gender) info.push('الصنف: '+d.gender);
+      if(d.sizes.length) info.push('قياسات: '+d.sizes.join(', '));
+      if(d.material) info.push('خامة: '+d.material);
+      info.push('ألوان: '+d.colors.join(', '));
+      info.push('العدد: '+d.quantity);
+      document.getElementById('pInfo').textContent = info.join(' • ');
+
+      // صور
+      const pImages = document.getElementById('pImages');
+      pImages.innerHTML = '';
+      const front = frontPreview.querySelector('img');
+      const back = backPreview.querySelector('img');
+      if(front){ const el = document.createElement('div'); el.style.width='120px'; el.style.display='inline-block'; el.style.marginRight='8px'; const img= front.cloneNode(); img.style.width='120px'; img.style.height='120px'; img.style.objectFit='cover'; el.appendChild(img); pImages.appendChild(el);} 
+      if(back){ const el = document.createElement('div'); el.style.width='120px'; el.style.display='inline-block'; const img= back.cloneNode(); img.style.width='120px'; img.style.height='120px'; img.style.objectFit='cover'; el.appendChild(img); pImages.appendChild(el);} 
+    }
+
+    fillBtn.addEventListener('click', updatePreview);
+    printBtn.addEventListener('click', ()=>{ updatePreview(); window.print(); });
+
+    saveBtn.addEventListener('click', ()=>{
+      const d = collectData();
+      // images not saved, only placeholders for file names
+      localStorage.setItem('mlbsy_draft', JSON.stringify(d));
+      alert('تم الحفظ محليًا في المتصفح (مسودة)');
+    });
+    clearBtn.addEventListener('click', ()=>{
+      if(confirm('هل تريد مسح جميع الحقول؟')){ localStorage.removeItem('mlbsy_draft'); document.getElementById('orderForm').reset(); frontPreview.innerHTML='أضف صورة أمامية'; backPreview.innerHTML='أضف صورة خلفية'; updatePreview(); }
+    });
+
+    // تحميل المسودة إن وُجدت
+    window.addEventListener('load', ()=>{
+      const draft = localStorage.getItem('mlbsy_draft');
+      if(draft){
+        try{ const d = JSON.parse(draft);
+          document.getElementById('clientName').value = d.clientName || '';
+          document.getElementById('contractDate').value = d.contractDate || '';
+          document.getElementById('productName').value = d.productName || '';
+          document.getElementById('material').value = d.material || '';
+          document.getElementById('quantity').value = d.quantity || 1;
+          document.getElementById('sampleDate').value = d.sampleDate || '';
+          document.getElementById('receiveDate').value = d.receiveDate || '';
+          document.getElementById('packing').value = d.packing || 'تطبيق';
+          document.getElementById('deliveryPlace').value = d.deliveryPlace || '';
+          // colors
+          if(d.colors && d.colors.length){ color1.value=d.colors[0]||'#ffffff'; color2.value=d.colors[1]||'#ffffff'; color3.value=d.colors[2]||'#ffffff'; updateHex(color1,hex1); updateHex(color2,hex2); updateHex(color3,hex3); }
+          // sizes
+          if(d.sizes) d.sizes.forEach(s=>{ const el = document.querySelector('input[name=size][value="'+s+'"]'); if(el) el.checked=true; });
+          // accessories
+          if(d.accessories) d.accessories.forEach(a=>{ const el = document.querySelector('input[name=accessory][value="'+a+'"]'); if(el) el.checked=true; });
+          // gender
+          if(d.gender) { const g = document.querySelector('input[name=gender][value="'+d.gender+'"]'); if(g) g.checked=true; }
+        }catch(e){console.warn('draft parse error',e)}
+      }
+      updatePreview();
+    });
+
+    exportBtn.addEventListener('click', ()=>{
+      const d = collectData();
+      const blob = new Blob([JSON.stringify(d,null,2)], {type:'application/json'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href=url; a.download = (d.clientName||'order') + '.json'; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+    });
+
+  </script>
+</body>
+</html>
